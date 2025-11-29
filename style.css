@@ -1,0 +1,167 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+}
+
+.game-container {
+    position: relative;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+canvas {
+    display: block;
+    background-color: #87CEEB; /* Sky blue */
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Let clicks pass through to canvas usually, but we handle UI clicks separately */
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.3);
+    color: white;
+    text-shadow: 2px 2px 0 #000;
+    pointer-events: auto;
+}
+
+.screen.active {
+    display: flex;
+}
+
+.customization {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.select-group {
+    margin-bottom: 10px;
+}
+
+.select-group h3 {
+    margin: 5px 0;
+    font-size: 16px;
+    color: #ded895;
+}
+
+.options {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+}
+
+.select-btn {
+    background: #543847;
+    color: #ded895;
+    border: 1px solid #ded895;
+    padding: 5px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: none;
+    opacity: 0.7;
+}
+
+.select-btn.active {
+    background: #e86101;
+    color: white;
+    opacity: 1;
+    border-color: white;
+}
+
+.select-btn:hover {
+    opacity: 1;
+}
+
+h1 {
+    font-size: 40px;
+    margin-bottom: 20px;
+    color: #f4ce42;
+    -webkit-text-stroke: 2px #000;
+}
+
+p {
+    font-size: 20px;
+    margin: 5px 0;
+}
+
+#score-display {
+    position: absolute;
+    top: 10%;
+    width: 100%;
+    text-align: center;
+    font-size: 40px;
+    color: white;
+    text-shadow: 2px 2px 0 #000;
+    z-index: 10;
+    display: none; /* Hidden on start screen */
+}
+
+.score-board {
+    background: #ded895;
+    border: 2px solid #543847;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #e86101;
+    text-shadow: none;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.2);
+    min-width: 150px;
+}
+
+.score-board p {
+    font-weight: bold;
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.score-board span {
+    font-size: 24px;
+    display: block;
+    margin-top: 5px;
+    color: #fff;
+    text-shadow: 1px 1px 0 #000;
+}
+
+button {
+    background: #e86101;
+    color: white;
+    border: 2px solid white;
+    padding: 10px 30px;
+    font-size: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    text-transform: uppercase;
+    font-weight: bold;
+    box-shadow: 0 4px 0 #9e4200;
+    transition: transform 0.1s;
+    pointer-events: auto;
+}
+
+button:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #9e4200;
+}
